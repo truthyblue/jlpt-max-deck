@@ -1,23 +1,23 @@
 {
   "artifacts": {
-    "JLPT-MAX-Deck-2.1.7.apkg": {
-      "bytes": 1169903611,
-      "sha256": "00773d7a1f6fbdda3f8d1b984d40886af9be41152e0fecf451f6f52215fb1c40"
+    "JLPT-MAX-Deck-2.1.8.apkg": {
+      "bytes": 1166694190,
+      "sha256": "fe5037d174e090935b10b87fd9710c599bc042bf972a9ad28ddd21cd3aa98a27"
     },
-    "JLPT-MAX-kanji-builder-2.1.7.zip": {
-      "bytes": 8912155,
-      "sha256": "0fdae2e8c53b99ea664b5b61561cd77b0084a62721de73b21d0de19156c1c0e4"
+    "JLPT-MAX-kanji-builder-2.1.8.zip": {
+      "bytes": 8950896,
+      "sha256": "4b5f601b2646a58ea5ffd31b44556c59687482fb0233d44620f975cc2af678bb"
     },
     "SHA256SUMS": {
       "bytes": 190,
-      "sha256": "658079319b0b2a4d01284d6a1567877cb9914b71412887f6e1bf8f91c1fab147"
+      "sha256": "319b94e1e41ba3ef3eab4273de2c04d7e9ae744d29baf3db1d375160077aad10"
     }
   },
-  "build_input_fingerprint_sha256": "f2ce8443ae8afe8324e109c619415f53f810c567e2f08ca91015a402d8691483",
+  "build_input_fingerprint_sha256": "29dde6221b1dc1f7e96242fd507fd5701b301485a2833d5d2812e8dfc62c9bf4",
   "core": {
     "cards": 38943,
     "custom_notetype_note_counts": {
-      "JLPT MAX덱 문법": 3593,
+      "JLPT MAX덱 문법": 3605,
       "JLPT MAX덱 어휘": 9160,
       "JLPT MAX덱 어휘문제": 7876,
       "JLPT MAX덱 참조표": 9
@@ -30,30 +30,30 @@
       "JLPT MAX덱::참조표"
     ],
     "media_files": 25505,
-    "media_hash": "7c782d18887d76eac50dbcce95b88950dfcb0ea72ff6bade66f29f222b04384e",
-    "notes": 20638,
+    "media_hash": "fab19d3253b00fb398692853e01105cd8f29b2497b30bea68d4cd1634b3a68eb",
+    "notes": 20650,
     "reused": false
   },
   "full_source": {
     "cards": 43617,
-    "notes": 25312,
-    "sha256": "bdaa2faf2fb7adbb6c6ab318c028bb5961af10b878a86c5d5eb6f6b80a0601bb"
+    "notes": 25324,
+    "sha256": "545afb46dd30f7b56959dfab23ce937c32cf7510cc7e8772eb6a8ae90e42bb13"
   },
   "kanji_builder": {
     "expected_kanji_addon_cards": 4674,
     "expected_kanji_addon_notes": 4674,
     "expected_kanji_notes": 2337,
     "expected_pdf_count": 2,
-    "expected_static_media": 2322,
-    "expected_stroke_media": 2321,
+    "expected_static_media": 2337,
+    "expected_stroke_media": 2336,
     "expected_vector_glyphs": 14,
-    "output_apkg": "JLPT-MAX-kanji-addon-2.1.7.apkg",
+    "output_apkg": "JLPT-MAX-kanji-addon-2.1.8.apkg",
     "reused": false,
-    "source_hash": "89c29a7e4dcad5074bf623b83fa0a817a7967368329709081dee98e4645348a8"
+    "source_hash": "485e14656bdab9f29f60902e20c6d4e5793e70b05facb7a707a75b0ae7b4362a"
   },
-  "payload_hash": "1cef4fa7959638ecf65df6ea9a7950606d0b44502300851c7bef4d40f92338e7",
+  "payload_hash": "f820d37fd3aa091485b5b4d889441a670979628959dd29669eba19fdab1057b2",
   "policy_version": "direct-core-plus-kanji-addon-v1",
-  "product_version": "2.1.7",
+  "product_version": "2.1.8",
   "schema_version": 3,
   "status": "passed",
   "unresolved": 0

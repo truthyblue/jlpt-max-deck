@@ -12,11 +12,11 @@
     "kanji_addon_notes": 4674,
     "kanji_addon_cards": 4674,
     "reference_notes": 9,
-    "total_notes": 25312,
+    "total_notes": 25324,
     "total_cards": 43617,
-    "total_media": 27841,
+    "total_media": 27856,
     "static_media": 14,
-    "core_notes": 20638,
+    "core_notes": 20650,
     "core_cards": 38943,
     "core_media": 25505,
     "example_count": 10993,
@@ -46,7 +46,7 @@
       "usage": 2083,
       "numeric_reading": 215
     },
-    "kanji_addon_media": 2336
+    "kanji_addon_media": 2351
   },
   "requirements": {
     "python": "3.13",
@@ -67,14 +67,10 @@
     "url": "https://jlptmax.com/",
     "closes_at": "2027-01-01T00:00:00+09:00"
   },
-  "update_summary": {
-    "version": "2.1.6",
-    "text": "MAX덱 제작자가 만든 JLPT 단어·한자 앱이 나왔어요. jlptmax.com에서 볼 수 있어요. MAX덱은 지금처럼 무료로 계속 업데이트돼요."
-  },
   "app_launch": {
     "id": "app-launch-2026-11",
     "title": "JLPT MAX 앱이 나왔어요",
-    "body": "MAX덱 제작자의 새 앱이에요. MAX덱은 지금처럼 무료이고, 오류도 계속 고칩니다.",
+    "body": "MAX덱 제작자의 새 앱이에요. MAX덱은 지금처럼 무료로 쓸 수 있어요.",
     "app_store_url": "https://apps.apple.com/kr/app/id6814101659",
     "google_play_url": "https://play.google.com/store/apps/details?id=com.truthyblue.jlptmax",
     "records": {

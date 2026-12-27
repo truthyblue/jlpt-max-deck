@@ -17,24 +17,24 @@
 
 파일 이름과 크기가 현재 Release와 맞는지 확인한 뒤 SHA-256을 비교하세요.
 
-- 파일: `JLPT-MAX-Deck-2.1.7.apkg`
+- 파일: `JLPT-MAX-Deck-2.1.8.apkg`
 - 크기: 약 1.17GB
-- SHA-256: `00773d7a1f6fbdda3f8d1b984d40886af9be41152e0fecf451f6f52215fb1c40`
+- SHA-256: `fe5037d174e090935b10b87fd9710c599bc042bf972a9ad28ddd21cd3aa98a27`
 
 macOS:
 
 ```bash
-shasum -a 256 JLPT-MAX-Deck-2.1.7.apkg
+shasum -a 256 JLPT-MAX-Deck-2.1.8.apkg
 ```
 
 Windows PowerShell:
 
 ```powershell
-Get-FileHash .\JLPT-MAX-Deck-2.1.7.apkg -Algorithm SHA256
+Get-FileHash .\JLPT-MAX-Deck-2.1.8.apkg -Algorithm SHA256
 ```
 
-같은 v2.1.7의
-[SHA256SUMS](https://github.com/truthyblue/jlpt-max-deck/releases/download/v2.1.7/SHA256SUMS)와
+같은 v2.1.8의
+[SHA256SUMS](https://github.com/truthyblue/jlpt-max-deck/releases/download/v2.1.8/SHA256SUMS)와
 결과가 다르면 파일을 삭제하고 안정적인 네트워크에서 다시 받으세요.
 
 ### 기본 덱에 한자 읽기·쓰기 덱이 없습니다
@@ -44,7 +44,7 @@ Get-FileHash .\JLPT-MAX-Deck-2.1.7.apkg -Algorithm SHA256
 
 ### 예상 수량과 다릅니다
 
-처음 설치한 기본 덱은 노트 20,638개, 카드
+처음 설치한 기본 덱은 노트 20,650개, 카드
 38,943개, 미디어 25,505개입니다.
 기존 버전이나 다른 덱이 같은 컬렉션에 있으면 전체 컬렉션 수량은 더 클 수
 있습니다. 새 프로필에 현재 기본 덱만 가져와 비교하면 경계를 확인하기 쉽습니다.
@@ -56,6 +56,17 @@ Get-FileHash .\JLPT-MAX-Deck-2.1.7.apkg -Algorithm SHA256
 가져오기가 완전히 끝났는지, 기기 음량과 무음 모드, 카드 답면 오른쪽 위 `설정`
 설정을 확인하세요. 특정 카드만 문제라면 단어와 카드 화면을 적되 APKG나 오디오
 파일 자체는 issue에 첨부하지 마세요.
+
+### 예문 위치가 어긋나고 단어나 소리가 나오지 않습니다
+
+업데이트 때 바뀌지 않은 예전 카드가 새 화면과 섞인 것입니다. 최신 기본 덱을 다시
+가져오면서 **기존 노트 업데이트**를 `항상`으로 두세요. **학습 진행 상태 가져오기**를
+끄면 복습 기록과 일정은 그대로입니다.
+
+### 「이제 쓰지 않는 카드예요」나 「카드 앞면이 빈칸입니다」라고 나옵니다
+
+같은 내용의 다른 카드와 합치면서 비운 카드입니다. Anki의 빈 카드 메뉴에서 삭제하면
+다시 나오지 않고, 다른 카드의 학습 기록은 그대로 남습니다.
 
 ### 카드 음성 때문에 듣던 음악이 줄어들거나 멈춥니다
 
@@ -98,7 +109,7 @@ ZIP 미리보기 안이 아니라 압축을 푼 새 폴더를 여세요. Windows
 
 ### `kanji skeleton/PDF ... alignment` 오류
 
-같은 v2.1.7의 빌더와 지원 PDF가 서로 맞지 않거나, PDF 표를 한자 골격과
+같은 v2.1.8의 빌더와 지원 PDF가 서로 맞지 않거나, PDF 표를 한자 골격과
 유일하게 대응하지 못했다는 뜻입니다. 빌더 ZIP을 새 폴더에 다시 풀고 첫 선택창에서
 1권(상권), 두 번째 선택창에서 2권(하권)을 고르세요.
 
@@ -122,7 +133,7 @@ APKG가 필요하면 다른 폴더에 복사해 둔 뒤 **다시 만들기**를 
 
 빌더 폴더의 `kanji-builder.log`를 확인하세요. 전체 로그에는 개인 경로가 들어갈
 수 있으므로 공개 issue에 파일을 그대로 첨부하지 마세요. 개인 경로를 지운 오류
-문구, 사용한 v2.1.7, 운영체제와 멈춘 단계만 알려주세요.
+문구, 사용한 v2.1.8, 운영체제와 멈춘 단계만 알려주세요.
 
 ## 제보할 때
 

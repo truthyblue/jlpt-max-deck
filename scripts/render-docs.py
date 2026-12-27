@@ -114,6 +114,10 @@ TEMPLATE_OUTPUTS: tuple[tuple[PurePosixPath, PurePosixPath], ...] = (
         PurePosixPath("docs/releases/v2.1.7.md"),
     ),
     (
+        PurePosixPath("docs/releases/v2.1.8.md.j2"),
+        PurePosixPath("docs/releases/v2.1.8.md"),
+    ),
+    (
         PurePosixPath("docs/troubleshooting.md.j2"),
         PurePosixPath("docs/troubleshooting.md"),
     ),
