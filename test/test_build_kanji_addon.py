@@ -67,7 +67,7 @@ TEST_LIFECYCLE = {
         },
         "KanjiAddonTest.test_misprinted_meaning_is_corrected_exactly_once": {
             "protected_contract": (
-                "the builder shows 娠 with its own 음 신 instead of the book's misprinted 임, keeps every 훈, and fails if 娠 stops appearing exactly once or prints another 음"
+                "the builder shows the 훈음 of the book's errata instead of the printed ones, and fails if a corrected kanji stops appearing exactly once or prints another meaning"
             ),
             "not_subsumed_by": (
                 "geometry and fill tests copy whatever the PDF prints, so a misprint would reach the learner unchanged"
@@ -413,27 +413,32 @@ class KanjiAddonTest(unittest.TestCase):
                 meaning=meaning,
             )
 
-        corrected = corrected_gilbut_meanings(
-            [slot(1, "妊", "임신할 임"), slot(2, "娠", "아이 밸 임·임신할 임")]
-        )
+        printed = [
+            slot(1, "妊", "임신할 임"),
+            slot(2, "娠", "임신할 임"),
+            slot(3, "阜", "① 언덕 부 ② 고을 부"),
+            slot(4, "虜", "사로잡을 포·포로 포"),
+            slot(5, "邪", "간사할 사·사이할 사"),
+        ]
+        corrected = corrected_gilbut_meanings(printed)
         self.assertEqual(
-            [item.meaning for item in corrected], ["임신할 임", "아이 밸 신·임신할 신"]
+            [item.meaning for item in corrected],
+            [
+                "임신할 임",
+                "임신할 신",
+                "① 언덕 부 ② 고을 읍",
+                "사로잡을 로·포로 로",
+                "간사할 사·사악할 사",
+            ],
         )
-        self.assertEqual(
-            corrected_gilbut_meanings([slot(1, "娠", "임신할 임")])[0].meaning,
-            "임신할 신",
-        )
-        self.assertEqual(
-            corrected_gilbut_meanings([slot(1, "娠", "임신할 신")])[0].meaning,
-            "임신할 신",
-        )
-        for printed in (
-            [slot(1, "妊", "임신할 임")],
-            [slot(1, "娠", "임신할 임")] * 2,
-            [slot(1, "娠", "임신할 진")],
+        self.assertEqual(corrected_gilbut_meanings(corrected), corrected)
+        for changed in (
+            [item for item in printed if item.glyph_text != "娠"],
+            [*printed, printed[1]],
+            [*printed[:1], slot(2, "娠", "임신할 진"), *printed[2:]],
         ):
             with self.assertRaisesRegex(PublicKanjiError, "娠"):
-                corrected_gilbut_meanings(printed)
+                corrected_gilbut_meanings(changed)
 
     def test_vector_slot_writes_png_media(self) -> None:
         note = FakeNote(

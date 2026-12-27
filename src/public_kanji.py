@@ -27,11 +27,13 @@ GILBUT_GLYPH_PNG_PADDING_PIXELS = 16
 GILBUT_MEANING_WORD_GAP_POINTS = 0.5
 EXPECTED_GILBUT_SLOT_COUNT = 2_337
 GILBUT_GLYPH_EQUIVALENTS = MappingProxyType({"戶": ("戸",)})
-# 음 that the printed meaning gets wrong for a kanji's own reading, as
-# (printed, corrected). The pinned PDFs must print each glyph once with either.
-GILBUT_MEANING_SOUND_CORRECTIONS = MappingProxyType({
-    # 娠 is read シン, but the lower volume prints 妊's 음 (임) for it.
-    "娠": ("임", "신"),
+# 훈음 the book's errata change, as (printed, corrected). The pinned PDFs must print
+# each glyph once with either. Errata read on 2026-12-27; 娠 is entry 1248.
+GILBUT_MEANING_CORRECTIONS = MappingProxyType({
+    "阜": ("① 언덕 부 ② 고을 부", "① 언덕 부 ② 고을 읍"),
+    "娠": ("임신할 임", "임신할 신"),
+    "虜": ("사로잡을 포·포로 포", "사로잡을 로·포로 로"),
+    "邪": ("간사할 사·사이할 사", "간사할 사·사악할 사"),
 })
 _NUMBERED_SLOT_RE = re.compile(r"[0-9]{4}")
 
@@ -443,27 +445,18 @@ def extract_all_gilbut_kanji_slots(
 def corrected_gilbut_meanings(
     slots: Sequence[GilbutKanjiSlot],
 ) -> list[GilbutKanjiSlot]:
-    """Replace each known misprinted 음, failing if its glyph is not printed once."""
+    """Replace each known misprint, failing if its glyph is not printed once."""
     corrected: list[GilbutKanjiSlot] = []
-    seen = {glyph: 0 for glyph in GILBUT_MEANING_SOUND_CORRECTIONS}
+    seen = {glyph: 0 for glyph in GILBUT_MEANING_CORRECTIONS}
     for slot in slots:
-        sounds = GILBUT_MEANING_SOUND_CORRECTIONS.get(slot.glyph_text)
-        if sounds is not None:
+        meanings = GILBUT_MEANING_CORRECTIONS.get(slot.glyph_text)
+        if meanings is not None:
             seen[slot.glyph_text] += 1
-            printed, expected = sounds
-            # Each sense ends in its 음: "아이 밸 임·임신할 임" or "① … 임 ② … 임".
-            senses = re.split(r"\s*(?:[·,]|[①-⑳])\s*", slot.meaning)
-            endings = {sense.rsplit(" ", 1)[-1] for sense in senses if sense}
-            if not endings <= {printed, expected}:
+            if slot.meaning not in meanings:
                 raise PublicKanjiError(
                     f"Gilbut meaning correction no longer applies: {slot.glyph_text}:{slot.meaning}"
                 )
-            slot = replace(
-                slot,
-                meaning=re.sub(
-                    rf"(?<=\s){printed}(?=$|\s*[·,①-⑳])", expected, slot.meaning
-                ),
-            )
+            slot = replace(slot, meaning=meanings[1])
         corrected.append(slot)
     missing = sorted(glyph for glyph, count in seen.items() if count != 1)
     if missing:
