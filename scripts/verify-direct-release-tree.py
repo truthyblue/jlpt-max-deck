@@ -108,7 +108,9 @@ def _verify_pin(pin: dict[str, object]) -> None:
         _fail("direct-release logical metadata is missing")
     parsed_version = tuple(int(part) for part in version.split("."))
     expected_core_notes = (
-        20_638
+        20_650
+        if parsed_version >= (2, 1, 8)
+        else 20_638
         if parsed_version >= (2, 1, 7)
         else 20_644
         if parsed_version >= (2, 1, 3)

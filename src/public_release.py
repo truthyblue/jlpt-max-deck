@@ -404,6 +404,9 @@ def _export_root(collection: Collection, output: Path) -> int:
     return int(exporter.count)
 
 
+RETIRED_GRAMMAR_TAG = "jlpt-max-grammar-retired"
+
+
 def _orphan_migration_note_guids(collection: Collection) -> tuple[str, ...]:
     """Return package-only migration notes that need an export carrier card."""
 
@@ -417,9 +420,11 @@ def _orphan_migration_note_guids(collection: Collection) -> tuple[str, ...]:
     guids: list[str] = []
     for note_id in note_ids:
         note = collection.get_note(note_id)
-        if (
-            "RetiredKanaAuxiliaryCard" not in note.keys()
-            or not note["RetiredKanaAuxiliaryCard"]
+        # A retired vocabulary note marks itself in a field, a retired grammar note by tag.
+        if not (
+            "RetiredKanaAuxiliaryCard" in note.keys()
+            and note["RetiredKanaAuxiliaryCard"]
+            or RETIRED_GRAMMAR_TAG in note.tags
         ):
             raise PublicReleaseError(
                 f"public core contains an unknown orphan note: {note.guid}"
