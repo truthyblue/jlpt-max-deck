@@ -12,3 +12,5 @@ dependencies = [
 
 [tool.uv]
 package = false
+# anki는 orjson이 없으면 Python json을 쓴다. 고친 판이 없는 보안 결함이 있어 설치하지 않는다.
+override-dependencies = ["orjson; python_version < '0'"]
