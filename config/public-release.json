@@ -5,15 +5,15 @@
       "sha256": "fe5037d174e090935b10b87fd9710c599bc042bf972a9ad28ddd21cd3aa98a27"
     },
     "JLPT-MAX-kanji-builder-2.1.8.zip": {
-      "bytes": 8950896,
-      "sha256": "4b5f601b2646a58ea5ffd31b44556c59687482fb0233d44620f975cc2af678bb"
+      "bytes": 8948973,
+      "sha256": "8b593118f186f05e301d0904e369725b48961ee567f1a2382f6408de5a591c41"
     },
     "SHA256SUMS": {
       "bytes": 190,
-      "sha256": "319b94e1e41ba3ef3eab4273de2c04d7e9ae744d29baf3db1d375160077aad10"
+      "sha256": "ead9e8f97b8c488fe2e7c91b5fbc139f1edd65c83c7610000cbf3e4208130783"
     }
   },
-  "build_input_fingerprint_sha256": "29dde6221b1dc1f7e96242fd507fd5701b301485a2833d5d2812e8dfc62c9bf4",
+  "build_input_fingerprint_sha256": "2e364ee996342a5dd355172ea35255b25fefa17bbdb24e06efc3f2a859f5b386",
   "core": {
     "cards": 38943,
     "custom_notetype_note_counts": {
@@ -32,7 +32,7 @@
     "media_files": 25505,
     "media_hash": "fab19d3253b00fb398692853e01105cd8f29b2497b30bea68d4cd1634b3a68eb",
     "notes": 20650,
-    "reused": false
+    "reused": true
   },
   "full_source": {
     "cards": 43617,
@@ -49,9 +49,9 @@
     "expected_vector_glyphs": 14,
     "output_apkg": "JLPT-MAX-kanji-addon-2.1.8.apkg",
     "reused": false,
-    "source_hash": "485e14656bdab9f29f60902e20c6d4e5793e70b05facb7a707a75b0ae7b4362a"
+    "source_hash": "7f1394ae135a4796a7d71091d9437793d450b5c96c658e8797a66169d6243cf3"
   },
-  "payload_hash": "f820d37fd3aa091485b5b4d889441a670979628959dd29669eba19fdab1057b2",
+  "payload_hash": "7a355eb98065513effd80e5bd4e84be05781f49e65c0fe889ca3edf8c4c1f026",
   "policy_version": "direct-core-plus-kanji-addon-v1",
   "product_version": "2.1.8",
   "schema_version": 3,
